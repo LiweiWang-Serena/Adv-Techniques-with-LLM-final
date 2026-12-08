@@ -1,0 +1,43 @@
+{
+  "model_name": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+  "max_seq_length": 4096,
+  "seed": 3407,
+  "fine_tuning": {
+    "batch_size": 4,
+    "learning_rate": 0.0004,
+    "max_steps": 100,
+    "lora_rank": 32,
+    "train_max_seq_length": 2048
+  },
+  "self_consistency": {
+    "n_samples": 5,
+    "min_agreement": 4,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_new_tokens": 20,
+    "require_kb_code": true
+  },
+  "rag": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "chunk_size": 200,
+    "chunk_overlap": 0,
+    "k": 3,
+    "min_similarity": 0.5,
+    "max_new_tokens": 24
+  },
+  "agent": {
+    "enabled": true,
+    "prompt": "P1_rules",
+    "max_steps": 4,
+    "max_results": 3,
+    "refine_rounds": 0,
+    "icd_release": "2024-01",
+    "parent_lookup_hits": 4,
+    "max_new_tokens": 200
+  },
+  "cascade": {
+    "fallback": "best_effort",
+    "use_rag2": true,
+    "use_kb_map": true
+  }
+}

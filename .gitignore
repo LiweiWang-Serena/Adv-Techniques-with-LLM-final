@@ -1,0 +1,14 @@
+.colab_stage/
+results/*
+!results/.gitkeep
+__pycache__/
+*.pyc
+.env
+*.env
+outputs/
+
+# Local datasets and generated artifacts are not part of the source upload.
+data/*
+!data/README.md
+reports/*
+.presentation-build/
